@@ -10,6 +10,12 @@ document.querySelector('.btn').addEventListener('click', () => {
   const form = document.querySelector('.login-form')
   const data = serialize(form, { hash: true, empty: true })
   console.log(data)
+  //长度判断
+  if (data.mobile.length !== 11) {
+    myAlert(false, '手机号码必须是11位数字')
+    return
+  }
+
   // 1.3 基于 axios 调用验证码登录接口
   axios({
     url: '/v1_0/authorizations',
